@@ -22,7 +22,7 @@ try:
         table_code="5457",
         territorial_level="6",
         ibge_territorial_code=municipios_str,
-        period="2024",
+        period="2023",
         variable="all",
         classifications={"782": "0,40129,40092,45982,40329,40130,40099,40100,40101,40102,40103,40131,40136,40104,40105,40137,40468,40138,40139,40140,40141,40330,40106,40331,40142,40143,40107,40108,40109,40144,40145,40146,40147,40110,40111,40112,40148,40113,40114,40149,40150,40115,40151,40152,40116,40260,40117,40261,40118,40119,40262,40263,40264,40120,40121,40122,40265,40266,40267,40268,40269,40123,40270,40124,40125,40271,40126,40127,40128,40272,40273,40274"}
     )
@@ -30,8 +30,9 @@ try:
     # Salva os dados em um arquivo Excel
     # O nome do arquivo será 'tudo_ibge.xlsx'
     # O argumento index=False evita que a coluna de índice do DataFrame seja salva no Excel
-    dados_sidra.to_excel("tudo_ibge.xlsx", index=False)
-    
+    dados_sidra.columns = dados_sidra.iloc[0]
+    dados_sidra = dados_sidra.iloc[1:,]
+    dados_sidra.to_excel("tudo_ibge2.xlsx", index=False)
     print("Arquivo 'tudo_ibge.xlsx' gerado com sucesso!")
 
 except Exception as e:
