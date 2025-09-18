@@ -9,4 +9,4 @@ venv/
 # Dotenv
 .env
 
-*.xlsx
+files/
