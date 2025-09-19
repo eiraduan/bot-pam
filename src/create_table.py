@@ -37,7 +37,7 @@ try:
         nivel_territorial VARCHAR(255),
         unidade_de_medida_codigo INTEGER,
         unidade_de_medida VARCHAR(255),
-        valor INTEGER,
+        valor NUMERIC(10, 3),
         municipio_codigo INTEGER,
         municipio VARCHAR(255),
         ano_codigo INTEGER,

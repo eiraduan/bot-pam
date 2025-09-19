@@ -64,7 +64,23 @@ else:
         #df = df[1:].copy()
 
         # Renomeia colunas para o padrão do banco de dados (minúsculas)
-        df.columns = [str(col).lower() for col in df.columns]
+        df.rename(columns={
+            "Nível Territorial (Código)": "nivel_territorial_codigo",
+            "Nível Territorial": "nivel_territorial",
+            "Unidade de Medida (Código)": "unidade_de_medida_codigo",
+            "Unidade de Medida": "unidade_de_medida",
+            "Valor": "valor",
+            "Município (Código)": "municipio_codigo",
+            "Município": "municipio",
+            "Ano (Código)": "ano_codigo",
+            "Ano": "ano",
+            "Variável (Código)": "variavel_codigo",
+            "Variável": "variavel",
+            "Produto das lavouras temporárias e permanentes (Código)": "produto_codigo",
+            "Produto das lavouras temporárias e permanentes": "produto"
+        }, inplace=True)
+
+        df['valor'] = df['valor'].replace({'-','..','...'}, pd.NA)
 
         # Adicione aqui outras transformações necessárias para os dados do PAM
         # Por exemplo, conversão de tipos, limpeza de valores, etc.
