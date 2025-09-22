@@ -50,10 +50,13 @@ def juntar_arquivos_excel(pasta_origem: Path):
     print(f"Todos os dados foram salvos no arquivo: {caminho_completo_saida}")
     print(f"O DataFrame final possui {len(df_final)} linhas.")
 
+
+def main():
+    diretorio_script = Path(__file__).parent
+    pasta_origem_dados = diretorio_script.parent / "files"
+    juntar_arquivos_excel(pasta_origem_dados)
+
 # --- Exemplo de como usar no seu main.py ---
 if __name__ == "__main__":
     # Simula o seu ambiente de projeto
-    diretorio_script = Path(__file__).parent
-    pasta_origem_dados = diretorio_script.parent / "files"
-    
-    juntar_arquivos_excel(pasta_origem_dados)
+    main()
